@@ -1,0 +1,353 @@
+{
+  "entities": {
+    "Admin": {
+      "title": "Admin",
+      "description": "Authorized Vastra Cloth Store owner/admin UID registry",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "maxLength": 200 },
+        "role": { "type": "string", "enum": ["owner", "manager"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Customer profile record isolated by UID",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "displayName": { "type": "string", "maxLength": 120 },
+        "email": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "whatsapp": { "type": "string", "maxLength": 20 },
+        "marketingConsent": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "displayName", "email", "createdAt", "updatedAt"]
+    },
+    "Address": {
+      "title": "Address",
+      "description": "Customer saved delivery address",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fullName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "whatsapp": { "type": "string", "maxLength": 20 },
+        "addressLine": { "type": "string", "maxLength": 400 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "pincode": { "type": "string", "maxLength": 12 },
+        "label": { "type": "string", "enum": ["Home", "Work", "Other"] },
+        "isDefault": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "fullName", "phone", "addressLine", "city", "state", "pincode", "label", "isDefault", "createdAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Main product category override or custom addition",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 80 },
+        "slug": { "type": "string", "maxLength": 80 },
+        "description": { "type": "string", "maxLength": 300 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "sortOrder": { "type": "number" },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "name", "slug", "sortOrder", "active", "updatedAt"]
+    },
+    "Subcategory": {
+      "title": "Subcategory",
+      "description": "Subcategory linked to a main category",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 100, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryId": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "maxLength": 100 },
+        "slug": { "type": "string", "maxLength": 100 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "categoryId", "name", "slug", "active", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Vastra Cloth Store product record (owner additions or edits overriding demo catalog)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 80, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "sku": { "type": "string", "maxLength": 60 },
+        "name": { "type": "string", "maxLength": 160 },
+        "description": { "type": "string", "maxLength": 1200 },
+        "categoryId": { "type": "string", "maxLength": 80 },
+        "subcategoryId": { "type": "string", "maxLength": 100 },
+        "sellingPrice": { "type": "number" },
+        "originalPrice": { "type": "number" },
+        "discountPercent": { "type": "number" },
+        "colors": { "type": "array" },
+        "sizes": { "type": "array" },
+        "stockByColorSize": { "type": "object" },
+        "images": { "type": "array" },
+        "isNewArrival": { "type": "boolean" },
+        "isBestSeller": { "type": "boolean" },
+        "isTrending": { "type": "boolean" },
+        "isOffer": { "type": "boolean" },
+        "isSoldOut": { "type": "boolean" },
+        "isDemoInventory": { "type": "boolean" },
+        "deleted": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "sku", "name", "categoryId", "subcategoryId", "sellingPrice", "originalPrice", "updatedAt"]
+    },
+    "InventoryHistory": {
+      "title": "InventoryHistory",
+      "description": "Audit log of stock adjustments and order deductions",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string", "maxLength": 80 },
+        "productName": { "type": "string", "maxLength": 160 },
+        "color": { "type": "string", "maxLength": 60 },
+        "size": { "type": "string", "maxLength": 10 },
+        "delta": { "type": "number" },
+        "newStock": { "type": "number" },
+        "reason": { "type": "string", "maxLength": 200 },
+        "actorId": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["productId", "productName", "color", "size", "delta", "newStock", "reason", "actorId", "createdAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer order with itemized products, address, payment and WhatsApp delivery state",
+      "type": "object",
+      "properties": {
+        "orderId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "customerName": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "whatsapp": { "type": "string", "maxLength": 20 },
+        "address": { "type": "string", "maxLength": 400 },
+        "city": { "type": "string", "maxLength": 80 },
+        "state": { "type": "string", "maxLength": 80 },
+        "pincode": { "type": "string", "maxLength": 12 },
+        "items": { "type": "array" },
+        "subtotal": { "type": "number" },
+        "discount": { "type": "number" },
+        "couponCode": { "type": "string", "maxLength": 40 },
+        "loyaltyPointsUsed": { "type": "number" },
+        "loyaltyDiscount": { "type": "number" },
+        "total": { "type": "number" },
+        "paymentMethod": { "type": "string", "enum": ["UPI_RAZORPAY", "COD"] },
+        "paymentStatus": { "type": "string", "enum": ["Pending", "Paid", "Failed", "COD Pending"] },
+        "paymentTransactionId": { "type": "string", "maxLength": 120 },
+        "orderStatus": { "type": "string", "enum": ["Pending", "Confirmed", "Processing", "Shipped", "Delivered", "Cancelled"] },
+        "whatsappStatus": { "type": "string", "enum": ["Pending", "API Delivered", "Click-to-Chat Ready", "Failed"] },
+        "whatsappMessagePreview": { "type": "string", "maxLength": 4000 },
+        "loyaltyPointsCredited": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["orderId", "ownerId", "customerName", "phone", "address", "city", "state", "pincode", "items", "subtotal", "total", "paymentMethod", "paymentStatus", "orderStatus", "whatsappStatus", "createdAt", "updatedAt"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Verified payment record preventing duplicate processing",
+      "type": "object",
+      "properties": {
+        "paymentId": { "type": "string", "maxLength": 120, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "gateway": { "type": "string", "enum": ["razorpay", "cod"] },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "maxLength": 8 },
+        "status": { "type": "string", "enum": ["created", "verified", "failed", "cod_pending"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["paymentId", "orderId", "ownerId", "gateway", "amount", "currency", "status", "createdAt"]
+    },
+    "CustomerLead": {
+      "title": "CustomerLead",
+      "description": "Customer lead collected with explicit optional WhatsApp marketing consent",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "marketingConsent": { "type": "boolean" },
+        "source": { "type": "string", "maxLength": 60 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "phone", "marketingConsent", "source", "createdAt"]
+    },
+    "LoyaltyAccount": {
+      "title": "LoyaltyAccount",
+      "description": "Customer loyalty rewards balance",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "balance": { "type": "number" },
+        "lifetimeEarned": { "type": "number" },
+        "lifetimeRedeemed": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "balance", "lifetimeEarned", "lifetimeRedeemed", "updatedAt"]
+    },
+    "LoyaltyTransaction": {
+      "title": "LoyaltyTransaction",
+      "description": "Loyalty points earn/redeem ledger entry",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "orderId": { "type": "string", "maxLength": 64 },
+        "type": { "type": "string", "enum": ["earn", "redeem", "adjustment"] },
+        "points": { "type": "number" },
+        "description": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "type", "points", "description", "createdAt"]
+    },
+    "Review": {
+      "title": "Review",
+      "description": "Customer product or store review",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "authorName": { "type": "string", "maxLength": 100 },
+        "productId": { "type": "string", "maxLength": 80 },
+        "rating": { "type": "number" },
+        "comment": { "type": "string", "maxLength": 600 },
+        "verified": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "authorName", "productId", "rating", "comment", "createdAt"]
+    },
+    "Coupon": {
+      "title": "Coupon",
+      "description": "Promotional discount coupon code",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "maxLength": 40, "pattern": "^[A-Z0-9_\\-]+$" },
+        "discountType": { "type": "string", "enum": ["percent", "flat"] },
+        "value": { "type": "number" },
+        "minOrder": { "type": "number" },
+        "maxDiscount": { "type": "number" },
+        "description": { "type": "string", "maxLength": 200 },
+        "active": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "discountType", "value", "minOrder", "active", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Homepage editorial hero or campaign banner",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "maxLength": 120 },
+        "subtitle": { "type": "string", "maxLength": 280 },
+        "ctaLabel": { "type": "string", "maxLength": 60 },
+        "ctaTarget": { "type": "string", "maxLength": 120 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["id", "title", "subtitle", "ctaLabel", "ctaTarget", "imageUrl", "active", "sortOrder", "updatedAt"]
+    },
+    "FestivalCampaign": {
+      "title": "FestivalCampaign",
+      "description": "Festival WhatsApp greeting campaign for opted-in leads",
+      "type": "object",
+      "properties": {
+        "festival": { "type": "string", "maxLength": 80 },
+        "title": { "type": "string", "maxLength": 120 },
+        "message": { "type": "string", "maxLength": 1200 },
+        "imageUrl": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["Draft", "Sent via API", "Ready for Manual Send"] },
+        "recipientCount": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["festival", "title", "message", "status", "recipientCount", "createdAt"]
+    },
+    "StoreSettings": {
+      "title": "StoreSettings",
+      "description": "Public store configuration (non-secret fields only)",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "maxLength": 300 },
+        "whatsappNumber": { "type": "string", "maxLength": 20 },
+        "phone": { "type": "string", "maxLength": 20 },
+        "openingHours": { "type": "string", "maxLength": 80 },
+        "currencySymbol": { "type": "string", "maxLength": 6 },
+        "loyaltyPointsPerHundred": { "type": "number" },
+        "pointValueInRupees": { "type": "number" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "codEnabled": { "type": "boolean" },
+        "razorpayEnabled": { "type": "boolean" },
+        "whatsappTemplatePrefix": { "type": "string", "maxLength": 240 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["storeName", "address", "whatsappNumber", "openingHours", "updatedAt"]
+    },
+    "Ownership": {
+      "title": "Ownership",
+      "description": "Authoritative primary website owner record for Vastra Cloth Store",
+      "type": "object",
+      "properties": {
+        "ownerEmail": { "type": "string", "maxLength": 200 },
+        "ownerUid": { "type": "string", "maxLength": 128 },
+        "previousOwnerEmail": { "type": "string", "maxLength": 200 },
+        "lastInviteId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "transferredAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerEmail", "ownerUid", "updatedAt"]
+    },
+    "OwnershipInvite": {
+      "title": "OwnershipInvite",
+      "description": "Authenticated email-only website ownership transfer invitation",
+      "type": "object",
+      "properties": {
+        "inviteId": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromOwnerUid": { "type": "string", "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "fromOwnerEmail": { "type": "string", "maxLength": 200 },
+        "targetEmail": { "type": "string", "maxLength": 200 },
+        "status": { "type": "string", "enum": ["pending", "accepted", "cancelled"] },
+        "acceptedByUid": { "type": "string", "maxLength": 128 },
+        "acceptedAt": { "type": "string", "format": "date-time" },
+        "expiresAtMs": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["inviteId", "fromOwnerUid", "fromOwnerEmail", "targetEmail", "status", "expiresAtMs", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{uid}": { "schema": { "$ref": "#/entities/Admin" }, "description": "Admin role allowlist" },
+    "/ownership/{docId}": { "schema": { "$ref": "#/entities/Ownership" }, "description": "Authoritative primary store owner record" },
+    "/ownershipInvites/{inviteId}": { "schema": { "$ref": "#/entities/OwnershipInvite" }, "description": "Pending and completed ownership transfer invitations" },
+    "/users/{uid}": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Private customer profiles" },
+    "/users/{uid}/addresses/{addressId}": { "schema": { "$ref": "#/entities/Address" }, "description": "Customer saved addresses" },
+    "/categories/{categoryId}": { "schema": { "$ref": "#/entities/Category" }, "description": "Store main categories" },
+    "/subcategories/{subcategoryId}": { "schema": { "$ref": "#/entities/Subcategory" }, "description": "Store subcategories" },
+    "/products/{productId}": { "schema": { "$ref": "#/entities/Product" }, "description": "Live product catalog overrides and additions" },
+    "/inventoryHistory/{historyId}": { "schema": { "$ref": "#/entities/InventoryHistory" }, "description": "Inventory adjustment audit history" },
+    "/orders/{orderId}": { "schema": { "$ref": "#/entities/Order" }, "description": "Customer orders" },
+    "/payments/{paymentId}": { "schema": { "$ref": "#/entities/Payment" }, "description": "Verified payment records" },
+    "/leads/{leadId}": { "schema": { "$ref": "#/entities/CustomerLead" }, "description": "Customer leads with marketing consent" },
+    "/loyaltyAccounts/{uid}": { "schema": { "$ref": "#/entities/LoyaltyAccount" }, "description": "Customer loyalty accounts" },
+    "/loyaltyTransactions/{txId}": { "schema": { "$ref": "#/entities/LoyaltyTransaction" }, "description": "Customer loyalty point ledger" },
+    "/reviews/{reviewId}": { "schema": { "$ref": "#/entities/Review" }, "description": "Customer reviews" },
+    "/coupons/{couponId}": { "schema": { "$ref": "#/entities/Coupon" }, "description": "Store promotional coupons" },
+    "/banners/{bannerId}": { "schema": { "$ref": "#/entities/Banner" }, "description": "Storefront hero and editorial banners" },
+    "/festivalCampaigns/{campaignId}": { "schema": { "$ref": "#/entities/FestivalCampaign" }, "description": "Festival WhatsApp greeting campaigns" },
+    "/settings/{settingId}": { "schema": { "$ref": "#/entities/StoreSettings" }, "description": "Non-secret public store settings" }
+  }
+}

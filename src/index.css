@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+  --color-vastra-ivory: #FAF8F4;
+  --color-vastra-paper: #F4F0E8;
+  --color-vastra-ink: #111111;
+  --color-vastra-muted: #5C564E;
+  --color-vastra-line: #E6E0D6;
+  --color-vastra-amber: #C86D1F;
+  --color-vastra-amber-hover: #A85714;
+  --color-vastra-saffron: #E3A018;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: var(--color-vastra-ivory);
+    color: var(--color-vastra-ink);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Smooth hairline scrollbars for horizontal category strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
